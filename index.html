@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Tools & Household</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+rel="stylesheet">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+body{
+background:#e4e4e4;
+color:#222;
+text-align: center;
+}
+header{
+background:#ffffff91;
+position:fixed;
+width:100%;
+top:0;
+left:0;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+z-index:1000;
+}
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+}
+.nav-links{
+display:flex;
+gap:25px;
+}
+.nav-links a{
+text-decoration:none;
+color:#050505;
+
+font-weight:900;
+transition:.3s;
+}
+.nav-links a:hover{
+color:#0077ff;
+}
+.btn{
+padding:10px 18px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+}
+.btn-primary{
+background:#0077ff;
+color:#fff;
+}
+.btn-primary:hover{
+background:#005fd1;
+}
+section{
+padding:120px 8% 80px;
+}
+.close-btn{
+    padding: 0.5rem;
+    border: none;
+    background-color: rgb(165, 1, 1);
+    font-weight: bold;
+    color: white;
+    border-radius: 5px;
+
+}
+.close-btn:hover{
+    background: black;
+}
+.logo{
+    font-weight:700;
+    font-size: 33px;
+    border: 2px solid rgba(6, 2, 245, 0.062);
+    padding: 1rem;
+    border-radius: 5px;
+    box-shadow: 0 3px 30px rgb(179, 178, 178);
+    margin-right: 30px;
+}
+.logo span{
+    font-size: 20px;
+    color: rgb(253, 2, 2);
+    border: none;
+    padding: 0.5rem;
+    background: black;
+    border-radius: 10px;
+}
+.hero{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+min-height:100vh;
+background:#ffffff;
+}
+.hero h1{
+font-size:42px;
+margin-bottom:20px;
+}
+.hero p{
+max-width:600px;
+margin-bottom:25px;
+background: blue;
+padding: 1rem;
+font-weight: bold;
+border-radius: 5px;
+color:#faf8f8;
+}
+.hero span{
+    font-size: 33px;
+    color: rgb(250, 2, 2);
+    border: none;
+    padding: 0.5rem;
+    background: rgb(252, 250, 250);
+    border-radius: 10px; 
+}
+.btn-primary{
+    font-size: 18px;
+}
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+.card{
+background:#fff;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+transition:.3s;
+}
+.card p{
+    padding: 1rem;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+.card img{
+width:100%;
+border-radius:8px;
+margin-bottom:15px;
+}
+.cart{
+position:fixed;
+right:20px;
+bottom:20px;
+background:#0077ff;
+color:#fff;
+padding:15px 18px;
+border-radius:50px;
+cursor:pointer;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+.cart-panel{
+position:fixed;
+right:-400px;
+top:0;
+width:350px;
+height:100%;
+background:#fff;
+box-shadow:-5px 0 20px rgba(0,0,0,0.1);
+padding:20px;
+transition:.4s;
+overflow:auto;
+z-index:2000;
+}
+.cart-panel.active{
+right:0;
+}
+footer{
+background:#080808;
+padding:40px 8%;
+text-align:center;
+border-top:1px solid #eee;
+}
+form input, form textarea{
+width:100%;
+text-align: center;
+font-weight: bold;
+padding:12px;
+margin:10px 0;
+border-radius:6px;
+border:1px solid #ddd;
+}
+@media(max-width:768px){
+.hero h1{font-size:30px;}
+}
+p{
+    padding: 1rem;
+    font-weight: bold;
+    color: red;
+}
+li{
+    padding: 1rem;
+    font-weight: bold;
+    color: #014fa7;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="navbar">
+<div class="logo">Elite<span>Tools</span></div>
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</header>
+<!-- HERO -->
+<section class="hero" id="home">
+<h1>Premium Household <span>Goods & Tools</span></h1>
+<p>High-quality tools, kitchenware, hardware and home essentials delivered fast.</p>
+<button class="btn btn-primary" onclick="scrollToShop()">Shop Now</button>
+</section>
+<!-- SHOP -->
+<section id="shop">
+<h2>Our Products</h2>
+<br>
+<div class="products">
+<div class="card">
+<img src="https://via.placeholder.com/300x200">
+<h3>Hammer</h3>
+<p>$15</p>
+<button class="btn btn-primary" onclick="addToCart('Hammer',15)">Add to Cart</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/300x200">
+<h3>Cooking Pot</h3>
+<p>$35</p>
+<button class="btn btn-primary" onclick="addToCart('Cooking Pot',35)">Add to Cart</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/300x200">
+<h3>Screwdriver Set</h3>
+<p>$20</p>
+<button class="btn btn-primary" onclick="addToCart('Screwdriver Set',20)">Add to Cart</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/300x200">
+<h3>Water Bucket</h3>
+<p>$12</p>
+<button class="btn btn-primary" onclick="addToCart('Water Bucket',12)">Add to Cart</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/300x200">
+<h3>Electric Kettle</h3>
+<p>$40</p>
+<button class="btn btn-primary" onclick="addToCart('Electric Kettle',40)">Add to Cart</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/300x200">
+<h3>Tool Box</h3>
+<p>$50</p>
+<button class="btn btn-primary" onclick="addToCart('Tool Box',50)">Add to Cart</button>
+</div>
+</div>
+</section>
+<!-- ABOUT -->
+<section id="about">
+<h2>About Us</h2>
+<p>Elite Tools provides reliable and affordable household goods and tools for everyday use. Our mission is
+quality, durability, and customer satisfaction.</p>
+</section>
+<!-- SERVICES -->
+<section id="services">
+<h2>Our Services</h2>
+<br>
+<ul>
+<li>Fast Delivery</li>
+<li>Bulk Orders</li>
+<li>Custom Tool Kits</li>
+<li>Customer Support</li>
+</ul>
+</section>
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact Us</h2>
+<form onsubmit="sendContact(event)">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="email" placeholder="Your Email" required>
+<textarea id="message" placeholder="Your Message" required></textarea>
+<button class="btn btn-primary">Send Message</button>
+</form>
+</section>
+<footer>
+<p>© 2026 Elite Tools & Household</p>
+</footer>
+<!-- CART -->
+<div class="cart" onclick="toggleCart()">Cart 🛒</div>
+<div class="cart-panel" id="cartPanel">
+<button class="close-btn" onclick="toggleCart()">X</button>
+    <h2>Your Cart</h2>
+<ul id="cartItems"></ul>
+<h3 id="total">Total: $0</h3>
+<br>
+<button class="btn btn-primary" onclick="checkout()">Checkout via WhatsApp</button>
+
+</div>
+<script>
+let cart = [];
+let total = 0;
+function scrollToShop(){
+document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}
+function addToCart(name,price){
+cart.push({name,price});
+total += price;
+renderCart();
+}
+function renderCart(){
+let cartItems = document.getElementById("cartItems");
+cartItems.innerHTML = "";
+cart.forEach(item=>{
+cartItems.innerHTML += `<li>${item.name} - $${item.price}</li>`;
+});
+document.getElementById("total").innerText = "Total: $" + total;
+}
+function toggleCart(){
+document.getElementById("cartPanel").classList.toggle("active");
+}
+function checkout(){
+let message = "Hello, I would like to order:%0A";
+cart.forEach(item=>{
+message += "- " + item.name + " ($" + item.price + ")%0A";
+});
+message += "%0ATotal: $" + total;
+window.open(`https://wa.me/265994047333?text=${message}`);
+}
+function sendContact(e){
+e.preventDefault();
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let message = document.getElementById("message").value;
+let fullMessage = `Hello Elite Tools,%0AName: ${name}%0AEmail: ${email}%0AMessage: ${message}`;
+window.open(`https://wa.me/265994047333?text=${fullMessage}`);
+}
+</script>
+</body>
+</html>
